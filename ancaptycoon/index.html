@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ancap Tycoon: Império Offshore — Demo & Download Android</title>
+  <meta name="description" content="Jogo idle/tycoon satírico para Android! Construa seu império virtual com Operação Regional por GPS, duelos offline via Bluetooth P2P, Blitz Fiscal e Exílio Dourado." />
+  <meta property="og:title" content="Ancap Tycoon: Império Offshore" />
+  <meta property="og:description" content="Jogo idle satírico para Android com GPS regional, duelo Bluetooth P2P, Blitz Fiscal e Google Play Games." />
+  <meta property="og:image" content="./feature_graphic_1024x500.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0D0F12" />
+  <link rel="icon" type="image/png" href="./app_icon_512x512.png" />
+  <style>
+    :root {
+      --bg: #0D0F12;
+      --bg-deep: #080A0D;
+      --card: #161A20;
+      --elev: #1E242C;
+      --border: #2A313D;
+      --gold: #FFC107;
+      --gold-dark: #FFA000;
+      --gold-light: #FFE882;
+      --green: #00E676;
+      --cyan: #00D4FF;
+      --red: #FF3D00;
+      --text: #F3F5F8;
+      --muted: #9BA4B5;
+      --subtle: #6B7485;
+      --radius: 16px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 82% 8%, rgba(255, 193, 7, 0.11), transparent 60%),
+        radial-gradient(760px 460px at 10% 24%, rgba(0, 230, 118, 0.08), transparent 60%),
+        radial-gradient(700px 500px at 50% 85%, rgba(0, 212, 255, 0.06), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(13, 15, 18, 0.84);
+      border-bottom: 1px solid rgba(42, 49, 61, 0.85);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-decoration: none !important;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 193, 7, 0.45);
+      box-shadow: 0 0 18px rgba(255, 193, 7, 0.25);
+    }
+    .brand-title {
+      font-size: 1.08rem;
+      background: linear-gradient(180deg, #FFF3B0 0%, #FFC107 60%, #E08A00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0D0F12;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: rgba(22, 26, 32, 0.9);
+    }
+    .pill.gold { color: var(--gold); border-color: rgba(255, 193, 7, 0.45); background: rgba(255, 193, 7, 0.10); }
+    .pill.green { color: var(--green); border-color: rgba(0, 230, 118, 0.45); background: rgba(0, 230, 118, 0.10); }
+    .pill.cyan { color: var(--cyan); border-color: rgba(0, 212, 255, 0.45); background: rgba(0, 212, 255, 0.10); }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 900;
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #FFF3B0 0%, #FFC107 55%, #FF9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.18s ease;
+      text-decoration: none !important;
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn-play {
+      background: linear-gradient(180deg, #FFD54F 0%, #FFC107 60%, #F59E0B 100%);
+      color: #0D0F12;
+      box-shadow: 0 10px 30px rgba(255, 193, 7, 0.28);
+    }
+    .btn-play:hover { box-shadow: 0 14px 36px rgba(255, 193, 7, 0.42); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+    }
+    .stat-box {
+      background: rgba(22, 26, 32, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 1.25rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+
+    /* Interactive Phone Demo */
+    .demo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-hint {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(0, 230, 118, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      background: #0A0C0F;
+      border: 3px solid #394150;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 193, 7, 0.14);
+      position: relative;
+    }
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #202631;
+      display: flex;
+      flex-direction: column;
+      min-height: 675px;
+      position: relative;
+    }
+    .status-bar {
+      background: var(--card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .notch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #060709;
+    }
+
+    /* App HUD inside phone */
+    .hud {
+      background: var(--card);
+      padding: 8px 14px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .hud-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .hud-actions { display: flex; gap: 6px; align-items: center; }
+    .hud-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hud-chip.gps-on {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: rgba(0, 230, 118, 0.6);
+      color: var(--green);
+    }
+    .hud-chip.sov {
+      background: rgba(255, 193, 7, 0.14);
+      border-color: rgba(255, 193, 7, 0.55);
+      color: var(--gold);
+      cursor: default;
+    }
+    .hud-money-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .balance {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+    .balance.flash { color: var(--green); }
+    .income-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--green);
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .heat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--elev);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.15s linear, background 0.2s ease;
+    }
+
+    /* Phone body */
+    .phone-body {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 475px;
+    }
+    .gps-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0, 230, 118, 0.11);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .audit-card {
+      background: linear-gradient(180deg, rgba(255, 61, 0, 0.16), rgba(30, 17, 19, 0.98));
+      border: 1.5px solid var(--red);
+      border-radius: 14px;
+      padding: 11px 12px;
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .audit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #FFD5CC;
+      margin-bottom: 5px;
+    }
+    .audit-timer {
+      font-family: ui-monospace, monospace;
+      background: rgba(255, 61, 0, 0.25);
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.74rem;
+      color: #FFF;
+    }
+    .audit-desc { font-size: 0.74rem; color: var(--muted); margin: 0 0 8px; }
+    .audit-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      transition: border-color 0.2s ease;
+    }
+    .game-card.running { border-color: rgba(255, 193, 7, 0.7); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .card-title { font-size: 0.86rem; font-weight: 800; color: var(--text); }
+    .card-sub { font-size: 0.72rem; color: var(--muted); }
+    .lvl-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--elev);
+      padding: 2px 7px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .card-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 8px;
+    }
+    .profit-val {
+      font-family: ui-monospace, monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .meta-mini { font-size: 0.71rem; color: var(--muted); display: flex; gap: 10px; }
+    .mini-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .mini-btn:active { transform: scale(0.98); }
+    .mini-btn.gold { background: var(--gold); color: #0D0F12; }
+    .mini-btn.green { background: var(--green); color: #0D0F12; }
+    .mini-btn.red-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--red); }
+    .mini-btn.up {
+      width: auto;
+      padding: 5px 9px;
+      font-size: 0.71rem;
+      background: var(--elev);
+      color: var(--gold);
+      border: 1px solid rgba(255, 193, 7, 0.55);
+    }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .phone-toast {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 64px;
+      background: rgba(14, 42, 26, 0.96);
+      border: 1px solid var(--green);
+      color: var(--green);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 5;
+    }
+    .phone-toast.show { opacity: 1; transform: translateY(0); }
+
+    .phone-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px 9px;
+      gap: 6px;
+    }
+    .pnav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .pnav-btn.active {
+      background: var(--elev);
+      color: var(--gold);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      line-height: 1.15;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* Trailer / Showcase */
+    .trailer-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .trailer-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #06080B;
+    }
+    .trailer-media video,
+    .trailer-media iframe,
+    .trailer-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+    }
+    .trailer-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 6px 2px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feat-card {
+      background: linear-gradient(180deg, rgba(30, 36, 44, 0.55), rgba(22, 26, 32, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .feat-card:hover { transform: translateY(-3px); border-color: rgba(255, 193, 7, 0.5); }
+    .feat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 193, 7, 0.35);
+      background: rgba(255, 193, 7, 0.10);
+    }
+    .feat-icon.green { border-color: rgba(0, 230, 118, 0.4); background: rgba(0, 230, 118, 0.10); }
+    .feat-icon.cyan { border-color: rgba(0, 212, 255, 0.4); background: rgba(0, 212, 255, 0.10); }
+    .feat-icon.red { border-color: rgba(255, 61, 0, 0.45); background: rgba(255, 61, 0, 0.12); }
+    .feat-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--text); }
+    .feat-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Screenshots Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      padding: 0;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .shot-card img { width: 100%; height: auto; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+
+    /* Feature Banner CTA */
+    .banner-cta {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.12), rgba(22, 26, 32, 0.96) 50%, rgba(0, 230, 118, 0.10));
+      border: 1px solid rgba(255, 193, 7, 0.35);
+      border-radius: 22px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .banner-cta img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: rgba(22, 26, 32, 0.85);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .disclaimer strong { color: var(--gold-light); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-deep);
+      padding: 34px 0 42px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 92vw;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 193, 7, 0.55);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .banner-cta { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding-top: 32px; }
+      .banner-cta { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="./app_icon_512x512.png" alt="Ancap Tycoon" />
+        <span>
+          <span class="brand-title">ANCAP TYCOON</span>
+          <span class="brand-sub" data-i18n="brand_sub">IMPÉRIO OFFSHORE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação">
+        <a href="#demo" data-i18n="nav_demo">Demo Jogável</a>
+        <a href="#trailer" data-i18n="nav_trailer">Trailer</a>
+        <a href="#features" data-i18n="nav_features">Recursos</a>
+        <a href="#screenshots" data-i18n="nav_screens">Telas</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button class="lang-btn active" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + INTERACTIVE MINI DEMO -->
+    <section class="hero" id="demo">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill green" data-i18n="pill_gps">GPS Regional</span>
+            <span class="pill cyan" data-i18n="pill_bt">Duelo Bluetooth P2P</span>
+            <span class="pill gold" data-i18n="pill_gpg">Google Play Games</span>
+          </div>
+
+          <h1 data-i18n-html="hero_title">
+            Construa seu <span class="gold-text">Império Offshore</span> fora do sistema.
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Jogo idle/tycoon satírico para Android com rotas adaptadas à sua cidade via GPS local, batalhas offline por Bluetooth (Dead Drop + Leilão de 15s), Blitz Fiscal e Exílio Dourado.
+          </p>
+
+          <div class="cta-row">
+            <a id="playStoreBtn" class="btn btn-play" href="https://play.google.com/store/apps/details?id=br.com.alloysd.ancaptycoon" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 11.9-3-3v-.4l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1.2zM15.6 14.3 12.5 11.2 4 19.7c.3.4 1 .4 1.8 0l9.8-5.4zm0-4.6L5.8 4.3c-.8-.4-1.5-.4-1.8 0l8.5 8.5 3.1-3.1z"/></svg>
+              <span data-i18n="cta_download">Baixar grátis no Google Play</span>
+            </a>
+            <a class="btn btn-ghost" href="#trailer" data-i18n="cta_trailer">Assistir Trailer (42s)</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-val">20</div>
+              <div class="stat-lbl" data-i18n="stat_ach">Conquistas Play Games</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">8h</div>
+              <div class="stat-lbl" data-i18n="stat_offline">Ganhos Offline</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">P2P</div>
+              <div class="stat-lbl" data-i18n="stat_p2p">Duelo Bluetooth Offline</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAYABLE MINI-DEMO -->
+        <div class="demo-wrap">
+          <div class="demo-hint">
+            <span class="pulse-dot"></span>
+            <span data-i18n="demo_hint">Experimente a demo interativa abaixo</span>
+          </div>
+
+          <div class="phone-frame" aria-label="Demo interativa do Ancap Tycoon">
+            <div class="phone-screen">
+              <div class="status-bar">
+                <span>12:48</span>
+                <span class="notch"></span>
+                <span>5G · 94%</span>
+              </div>
+
+              <div class="hud">
+                <div class="hud-top">
+                  <span class="hud-label" data-i18n="hud_vault">COFRE OFFSHORE</span>
+                  <div class="hud-actions">
+                    <button id="gpsToggleBtn" class="hud-chip" type="button" title="Toggle GPS">GPS OFF</button>
+                    <span id="sovBadge" class="hud-chip sov">1.00x</span>
+                  </div>
+                </div>
+                <div class="hud-money-row">
+                  <div id="balanceEl" class="balance">$1,250.00</div>
+                  <div id="incomeEl" class="income-pill">+$0.00/s</div>
+                </div>
+                <div class="heat-row">
+                  <span data-i18n="hud_heat">Vigilância Estatal (Riesgo/Blitz)</span>
+                  <strong id="heatPctEl" style="color: var(--green);">12%</strong>
+                </div>
+                <div class="bar-track">
+                  <div id="heatBarEl" class="bar-fill" style="width: 12%; background: var(--green);"></div>
+                </div>
+              </div>
+
+              <div id="phoneBody" class="phone-body"></div>
+
+              <div id="phoneToast" class="phone-toast"></div>
+
+              <div class="phone-nav">
+                <button class="pnav-btn active" data-tab="routes" data-i18n="tab_routes">Rotas</button>
+                <button class="pnav-btn" data-tab="market" data-i18n="tab_market">Mercado</button>
+                <button class="pnav-btn" data-tab="exile" data-i18n="tab_exile">Exílio</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAILER -->
+    <section id="trailer">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="trailer_tag">TRAILER OFICIAL · 1080P</span>
+          <h2 data-i18n="trailer_title">Veja o jogo em ação</h2>
+          <p data-i18n="trailer_desc">Operação Regional por GPS, Blitz Fiscal, Batalha Bluetooth P2P, Mercado Paralelo e Exílio Dourado em 42 segundos.</p>
+        </div>
+
+        <div class="trailer-shell">
+          <div class="trailer-media" id="trailerContainer">
+            <video id="trailerVideo" controls playsinline preload="metadata" poster="./youtube_thumbnail_1280x720.jpg">
+              <source id="trailerSource" src="../ancap_tycoon_demo_youtube_1080p.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="trailer-caption">
+            <span data-i18n="trailer_caption">Trilha sonora dark synthwave original · Android 8.0+</span>
+            <a href="https://play.google.com/store/apps/details?id=br.com.alloysd.ancaptycoon" target="_blank" rel="noopener" data-i18n="trailer_link">Abrir na Google Play →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="feat_tag">PRINCIPAIS RECURSOS</span>
+          <h2 data-i18n="feat_title">Estratégia satírica, 100% no seu bolso</h2>
+          <p data-i18n="feat_desc">Construído com foco em privacidade local, jogabilidade viciante e recursos únicos que funcionam até sem internet.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card">
+            <div class="feat-icon green">📍</div>
+            <h3 data-i18n="f1_title">Operação Regional por GPS</h3>
+            <p data-i18n="f1_desc">Adapta nomes de rotas e equipamentos do Mercado Paralelo à sua cidade e estado reais — 100% processado no aparelho, sem enviar coordenadas.</p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon cyan">📡</div>
+            <h3 data-i18n="f2_title">Duelo Bluetooth P2P Offline</h3>
+            <p data-i18n="f2_desc">Conecte-se a amigos por perto sem servidores: sele uma parceria Dead Drop (+20% lucro/1h) e dispute Leilões Clandestinos de 15 segundos.</p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon red">🚨</div>
+            <h3 data-i18n="f3_title">Blitz Fiscal em Tempo Real</h3>
+            <p data-i18n="f3_desc">Lucros altos elevam a Vigilância Estatal. Quando a sirene tocar, acione seu Advogado, negocie uma Propina ou proteja seu caixa.</p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">🕶️</div>
+            <h3 data-i18n="f4_title">Mercado Paralelo & Automação</h3>
+            <p data-i18n="f4_desc">Desbloqueie drones stealth, olheiros e mixers DEX para automatizar entregas e acumular até 8 horas de ganhos offline.</p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">✈️</div>
+            <h3 data-i18n="f5_title">Exílio Dourado & Prestigio</h3>
+            <p data-i18n="f5_desc">Decole rumo a uma jurisdição privada, multiplique permanentemente sua Soberania e descubra o segredo escondido aos 10 Exílios.</p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon green">🏆</div>
+            <h3 data-i18n="f6_title">Google Play Games</h3>
+            <p data-i18n="f6_desc">20 conquistas desbloqueáveis, 4 placares globais ao vivo e salvamento na nuvem (Cloud Save) para continuar em qualquer aparelho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="shot_tag">GALERIA</span>
+          <h2 data-i18n="shot_title">Telas do Aplicativo</h2>
+          <p data-i18n="shot_desc">Clique em qualquer tela para ampliar.</p>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- BANNER CTA -->
+    <section>
+      <div class="container">
+        <div class="banner-cta">
+          <div>
+            <span class="section-tag" data-i18n="cta2_tag">GRATUITO PARA ANDROID</span>
+            <h2 data-i18n="cta2_title">Pronto para construir seu Cofre Offshore?</h2>
+            <p style="color: var(--muted); margin: 0 0 22px;" data-i18n="cta2_desc">
+              Sem pay-to-win, sem cadastro obrigatório e jogável offline. Baixe agora na Google Play Store.
+            </p>
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=br.com.alloysd.ancaptycoon" target="_blank" rel="noopener" data-i18n="cta_download">
+              Baixar grátis no Google Play
+            </a>
+          </div>
+          <img id="featureGraphicImg" src="./feature_graphic_1024x500.png" alt="Ancap Tycoon Feature Graphic" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SATIRE DISCLAIMER -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="disclaimer" data-i18n-html="disclaimer">
+          <strong>Aviso de Ficção e Entretenimento:</strong> Ancap Tycoon é um jogo de simulação econômica e sátira 100% fictício. Todas as moedas, rotas, leilões e eventos existem apenas no universo virtual do aplicativo e não têm valor monetário real nem incentivam atividades ilícitas.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 AlloySD · <strong>Ancap Tycoon</strong> (<code>br.com.alloysd.ancaptycoon</code>)</div>
+      <div class="footer-links">
+        <a href="./privacy_policy.html" data-i18n="foot_privacy">Política de Privacidade</a>
+        <a href="./terms_of_service.html" data-i18n="foot_terms">Termos de Serviço</a>
+        <a href="mailto:contato@alloysd.com.br" data-i18n="foot_contact">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Fechar">×</button>
+    <img id="lightboxImg" src="" alt="Screenshot ampliada" />
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION (Optional: paste YouTube video IDs after uploading trailers)
+    // Example: youtubeIds: { pt: "dQw4w9WgXcQ", en: "...", es: "..." }
+    // =========================================================================
+    const CONFIG = {
+      playStoreUrl: "https://play.google.com/store/apps/details?id=br.com.alloysd.ancaptycoon",
+      youtubeIds: { pt: "", en: "", es: "" },
+      localVideos: {
+        pt: "../ancap_tycoon_demo_youtube_1080p.mp4",
+        en: "../ancap_tycoon_demo_youtube_1080p_en.mp4",
+        es: "../ancap_tycoon_demo_youtube_1080p_es.mp4",
+      },
+      posters: {
+        pt: "./youtube_thumbnail_1280x720.jpg",
+        en: "./en-US/youtube_thumbnail_1280x720.jpg",
+        es: "./es/youtube_thumbnail_1280x720.jpg",
+      },
+      featureGraphics: {
+        pt: "./feature_graphic_1024x500.png",
+        en: "./en-US/feature_graphic_1024x500.png",
+        es: "./es/feature_graphic_1024x500.png",
+      },
+      screenshots: {
+        pt: [
+          "./screenshots/phone/01_rotas_gps_regional.png",
+          "./screenshots/phone/02_batalha_bluetooth_p2p.png",
+          "./screenshots/phone/03_blitz_fiscal.png",
+          "./screenshots/phone/04_mercado_paralelo.png",
+          "./screenshots/phone/05_exilio_dourado.png",
+          "./screenshots/phone/06_placares_conquistas.png",
+        ],
+        en: [
+          "./en-US/screenshots/phone/01_gps_regional_routes.png",
+          "./en-US/screenshots/phone/02_bluetooth_p2p_battle.png",
+          "./en-US/screenshots/phone/03_tax_checkpoint_raid.png",
+          "./en-US/screenshots/phone/04_black_market.png",
+          "./en-US/screenshots/phone/05_golden_exile.png",
+          "./en-US/screenshots/phone/06_leaderboards_achievements.png",
+        ],
+        es: [
+          "./es/screenshots/phone/01_rutas_gps_regional.png",
+          "./es/screenshots/phone/02_duelo_bluetooth_p2p.png",
+          "./es/screenshots/phone/03_redada_fiscal.png",
+          "./es/screenshots/phone/04_mercado_negro.png",
+          "./es/screenshots/phone/05_exilio_dorado.png",
+          "./es/screenshots/phone/06_marcadores_logros.png",
+        ],
+      },
+    };
+
+    const I18N = {
+      pt: {
+        brand_sub: "IMPÉRIO OFFSHORE",
+        nav_demo: "Demo Jogável",
+        nav_trailer: "Trailer",
+        nav_features: "Recursos",
+        nav_screens: "Telas",
+        pill_gps: "GPS Regional",
+        pill_bt: "Duelo Bluetooth P2P",
+        pill_gpg: "Google Play Games",
+        hero_title: 'Construa seu <span class="gold-text">Império Offshore</span> fora do sistema.',
+        hero_lead: "Jogo idle/tycoon satírico para Android com rotas adaptadas à sua cidade via GPS local, batalhas offline por Bluetooth (Dead Drop + Leilão de 15s), Blitz Fiscal e Exílio Dourado.",
+        cta_download: "Baixar grátis no Google Play",
+        cta_trailer: "Assistir Trailer (42s)",
+        stat_ach: "Conquistas Play Games",
+        stat_offline: "Ganhos Offline",
+        stat_p2p: "Duelo Bluetooth Offline",
+        demo_hint: "Experimente a demo interativa abaixo",
+        hud_vault: "COFRE OFFSHORE",
+        hud_heat: "Vigilância Estatal (Risco Blitz)",
+        tab_routes: "Rotas",
+        tab_market: "Mercado",
+        tab_exile: "Exílio",
+        trailer_tag: "TRAILER OFICIAL · 1080P",
+        trailer_title: "Veja o jogo em ação",
+        trailer_desc: "Operação Regional por GPS, Blitz Fiscal, Batalha Bluetooth P2P, Mercado Paralelo e Exílio Dourado em 42 segundos.",
+        trailer_caption: "Trilha sonora dark synthwave original · Android 8.0+",
+        trailer_link: "Abrir na Google Play →",
+        feat_tag: "PRINCIPAIS RECURSOS",
+        feat_title: "Estratégia satírica, 100% no seu bolso",
+        feat_desc: "Construído com foco em privacidade local, jogabilidade viciante e recursos únicos que funcionam até sem internet.",
+        f1_title: "Operação Regional por GPS",
+        f1_desc: "Adapta nomes de rotas e equipamentos do Mercado Paralelo à sua cidade e estado reais — 100% processado no aparelho, sem enviar coordenadas.",
+        f2_title: "Duelo Bluetooth P2P Offline",
+        f2_desc: "Conecte-se a amigos por perto sem servidores: sele uma parceria Dead Drop (+20% lucro/1h) e dispute Leilões Clandestinos de 15 segundos.",
+        f3_title: "Blitz Fiscal em Tempo Real",
+        f3_desc: "Lucros altos elevam a Vigilância Estatal. Quando a sirene tocar, acione seu Advogado, negocie uma Propina ou proteja seu caixa.",
+        f4_title: "Mercado Paralelo & Automação",
+        f4_desc: "Desbloqueie drones stealth, olheiros e mixers DEX para automatizar entregas e acumular até 8 horas de ganhos offline.",
+        f5_title: "Exílio Dourado & Prestígio",
+        f5_desc: "Decole rumo a uma jurisdição privada, multiplique permanentemente sua Soberania e descubra o segredo escondido aos 10 Exílios.",
+        f6_title: "Google Play Games",
+        f6_desc: "20 conquistas desbloqueáveis, 4 placares globais ao vivo e salvamento na nuvem (Cloud Save) para continuar em qualquer aparelho.",
+        shot_tag: "GALERIA",
+        shot_title: "Telas do Aplicativo",
+        shot_desc: "Clique em qualquer tela para ampliar.",
+        cta2_tag: "GRATUITO PARA ANDROID",
+        cta2_title: "Pronto para construir seu Cofre Offshore?",
+        cta2_desc: "Sem pay-to-win, sem cadastro obrigatório e jogável offline. Baixe agora na Google Play Store.",
+        disclaimer: "<strong>Aviso de Ficção e Entretenimento:</strong> Ancap Tycoon é um jogo de simulação econômica e sátira 100% fictício. Todas as moedas, rotas, leilões e eventos existem apenas no universo virtual do aplicativo e não têm valor monetário real nem incentivam atividades ilícitas.",
+        foot_privacy: "Política de Privacidade",
+        foot_terms: "Termos de Serviço",
+        foot_contact: "Contato",
+        // Demo strings
+        city: "São Paulo, SP",
+        gps_on_banner: "Operando via São Paulo, SP (GPS Local)",
+        dispatch: "DESPACHAR CARGA",
+        in_transit: "Em trânsito...",
+        risk: "Risco",
+        upgrade: "Evoluir",
+        lvl: "Nv.",
+        blitz_title: "🚨 BLITZ FISCAL!",
+        blitz_desc: "Fiscais retiveram sua carga! Aja antes do tempo acabar.",
+        lawyer_btn: "Advogado (Grátis)",
+        bribe_btn: "Propina",
+        buy: "COMPRAR",
+        maxed: "NÍVEL MÁXIMO ✓",
+        exile_title: "EXÍLIO DOURADO",
+        exile_desc: "Atinja $15,000 na demo para decolar rumo a uma jurisdição privada e ganhar +0.50x de Soberania permanente!",
+        exile_btn: "DECOLAR PARA O EXÍLIO (+0.50x)",
+        exile_locked: "Acumule $15,000 para desbloquear",
+        toast_delivered: "Carga entregue!",
+        toast_lawyer: "Habeas Corpus concedido! Carga salva + bônus!",
+        toast_bribe: "Propina aceita! Vigilância reduzida.",
+        toast_exile: "Exílio Dourado concluído! Soberania aumentada!",
+        toast_gps_on: "GPS Regional ativado: São Paulo, SP",
+        toast_gps_off: "GPS Regional desativado",
+        routes: [
+          { base: "Comboio de Fronteira", reg: "Comboio · São Paulo", cargo: "Charutos & Uísque Isentos" },
+          { base: "Rigs de Mineração ASIC", reg: "Rigs ASIC · SP", cargo: "Placas de Vídeo Isentas" },
+          { base: "Rede Mesh Clandestina", reg: "Mesh Privada · SP", cargo: "Celulares Criptografados" },
+        ],
+        upgrades: [
+          { title: "Mochila Fundo Falso", desc: "+35% lucro por entrega" },
+          { title: "Drones Stealth Turbo", desc: "+25% velocidade nas rotas" },
+          { title: "Olheiros de Fronteira", desc: "-6% risco de Blitz Fiscal" },
+        ],
+      },
+      en: {
+        brand_sub: "OFFSHORE EMPIRE",
+        nav_demo: "Playable Demo",
+        nav_trailer: "Trailer",
+        nav_features: "Features",
+        nav_screens: "Screenshots",
+        pill_gps: "Regional GPS",
+        pill_bt: "Bluetooth P2P Duel",
+        pill_gpg: "Google Play Games",
+        hero_title: 'Build your <span class="gold-text">Offshore Empire</span> outside the system.',
+        hero_lead: "A satirical idle/tycoon game for Android featuring on-device GPS regional routes, offline Bluetooth P2P battles (Dead Drop + 15s Clandestine Auctions), Tax Checkpoint Raids, and Golden Exile prestige.",
+        cta_download: "Get it free on Google Play",
+        cta_trailer: "Watch Trailer (42s)",
+        stat_ach: "Play Games Achievements",
+        stat_offline: "Offline Earnings",
+        stat_p2p: "Offline Bluetooth Duel",
+        demo_hint: "Try the interactive mini-demo below",
+        hud_vault: "OFFSHORE VAULT",
+        hud_heat: "State Surveillance (Raid Risk)",
+        tab_routes: "Routes",
+        tab_market: "Market",
+        tab_exile: "Exile",
+        trailer_tag: "OFFICIAL TRAILER · 1080P",
+        trailer_title: "See the game in action",
+        trailer_desc: "Regional GPS Operations, Tax Checkpoint Raids, Bluetooth P2P Duels, Black Market upgrades, and Golden Exile in 42 seconds.",
+        trailer_caption: "Original dark synthwave soundtrack · Android 8.0+",
+        trailer_link: "Open on Google Play →",
+        feat_tag: "KEY FEATURES",
+        feat_title: "Satirical strategy, right in your pocket",
+        feat_desc: "Designed around on-device privacy, addictive idle progression, and unique offline-first multiplayer.",
+        f1_title: "Regional GPS Operations",
+        f1_desc: "Adapts clandestine route names and Black Market gear to your real city & state — 100% processed locally, zero coordinates sent.",
+        f2_title: "Offline Bluetooth P2P Duels",
+        f2_desc: "Link with nearby players with zero servers: seal a Dead Drop (+20% profit/1h) and compete in 15-second Clandestine Auctions.",
+        f3_title: "Live Tax Checkpoint Raids",
+        f3_desc: "Higher profits raise State Surveillance. When the siren sounds, call your Lawyer, pay a Bribe, or protect your vault.",
+        f4_title: "Black Market & Automation",
+        f4_desc: "Unlock stealth drones, lookouts, and DEX mixers to automate routes and earn up to 8 hours of offline passive income.",
+        f5_title: "Golden Exile Prestige",
+        f5_desc: "Take off to a private jurisdiction, permanently multiply your Sovereignty, and uncover the secret Easter Egg at 10 Exiles.",
+        f6_title: "Google Play Games",
+        f6_desc: "20 unlockable achievements, 4 live global leaderboards, and Cloud Save to sync across Android devices.",
+        shot_tag: "GALLERY",
+        shot_title: "App Screenshots",
+        shot_desc: "Click any screenshot to zoom in.",
+        cta2_tag: "FREE ON ANDROID",
+        cta2_title: "Ready to grow your Offshore Vault?",
+        cta2_desc: "No pay-to-win, no forced sign-up, and playable offline. Download now on Google Play.",
+        disclaimer: "<strong>Fiction & Entertainment Notice:</strong> Ancap Tycoon is a 100% fictional satirical economic simulation game. All currencies, routes, auctions, and events exist strictly inside the virtual game world, carry no real monetary value, and do not promote illegal activity.",
+        foot_privacy: "Privacy Policy",
+        foot_terms: "Terms of Service",
+        foot_contact: "Contact",
+        city: "Miami, FL",
+        gps_on_banner: "Operating via Miami, FL (Local GPS)",
+        dispatch: "DISPATCH CARGO",
+        in_transit: "In transit...",
+        risk: "Risk",
+        upgrade: "Upgrade",
+        lvl: "Lv.",
+        blitz_title: "🚨 TAX CHECKPOINT RAID!",
+        blitz_desc: "Inspectors seized your cargo! Act before the timer runs out.",
+        lawyer_btn: "Lawyer (Free)",
+        bribe_btn: "Bribe",
+        buy: "BUY",
+        maxed: "MAXED OUT ✓",
+        exile_title: "GOLDEN EXILE",
+        exile_desc: "Reach $15,000 in this mini-demo to take off to a private jurisdiction and earn +0.50x permanent Sovereignty!",
+        exile_btn: "INITIATE GOLDEN EXILE (+0.50x)",
+        exile_locked: "Reach $15,000 to unlock",
+        toast_delivered: "Cargo delivered!",
+        toast_lawyer: "Habeas Corpus granted! Cargo saved + bonus!",
+        toast_bribe: "Bribe accepted! Surveillance lowered.",
+        toast_exile: "Golden Exile complete! Sovereignty boosted!",
+        toast_gps_on: "Regional GPS active: Miami, FL",
+        toast_gps_off: "Regional GPS disabled",
+        routes: [
+          { base: "Southern Border Convoy", reg: "Miami Border Convoy", cargo: "Untaxed Cigars & Whisky" },
+          { base: "ASIC Mining Rigs", reg: "Miami ASIC Rigs", cargo: "Duty-Free GPUs" },
+          { base: "Clandestine Mesh Network", reg: "Miami Mesh Network", cargo: "Encrypted Phones" },
+        ],
+        upgrades: [
+          { title: "False-Bottom Pack", desc: "+35% profit per delivery" },
+          { title: "Turbo Stealth Drones", desc: "+25% route speed" },
+          { title: "Highway Lookouts", desc: "-6% Raid risk" },
+        ],
+      },
+      es: {
+        brand_sub: "IMPERIO OFFSHORE",
+        nav_demo: "Demo Jugable",
+        nav_trailer: "Tráiler",
+        nav_features: "Funciones",
+        nav_screens: "Capturas",
+        pill_gps: "GPS Regional",
+        pill_bt: "Duelo Bluetooth P2P",
+        pill_gpg: "Google Play Games",
+        hero_title: 'Construye tu <span class="gold-text">Imperio Offshore</span> fuera del sistema.',
+        hero_lead: "Juego idle/tycoon satírico para Android con rutas adaptadas a tu ciudad por GPS local, duelos offline vía Bluetooth (Dead Drop + Subasta de 15s), Redada Fiscal y Exilio Dorado.",
+        cta_download: "Descargar gratis en Google Play",
+        cta_trailer: "Ver Tráiler (42s)",
+        stat_ach: "Logros Play Games",
+        stat_offline: "Ganancias Offline",
+        stat_p2p: "Duelo Bluetooth Offline",
+        demo_hint: "Prueba la mini-demo interactiva abajo",
+        hud_vault: "BÓVEDA OFFSHORE",
+        hud_heat: "Vigilancia Estatal (Riesgo Redada)",
+        tab_routes: "Rutas",
+        tab_market: "Mercado",
+        tab_exile: "Exilio",
+        trailer_tag: "TRÁILER OFICIAL · 1080P",
+        trailer_title: "Mira el juego en acción",
+        trailer_desc: "Operaciones Regionales por GPS, Redada Fiscal, Duelo Bluetooth P2P, Mercado Negro y Exilio Dorado en 42 segundos.",
+        trailer_caption: "Banda sonora dark synthwave original · Android 8.0+",
+        trailer_link: "Abrir en Google Play →",
+        feat_tag: "FUNCIONES PRINCIPALES",
+        feat_title: "Estrategia satírica en tu bolsillo",
+        feat_desc: "Diseñado con privacidad local, progresión adictiva y multijugador offline sin servidores.",
+        f1_title: "Operaciones Regionales por GPS",
+        f1_desc: "Adapta nombres de rutas y equipo del Mercado Negro a tu ciudad y provincia — 100% local en el dispositivo, sin enviar coordenadas.",
+        f2_title: "Duelo Bluetooth P2P Offline",
+        f2_desc: "Conecta con amigos cercanos sin servidores: sella un Dead Drop (+20% ganancia/1h) y compite en Subastas Clandestinas de 15s.",
+        f3_title: "Redada Fiscal en Vivo",
+        f3_desc: "A mayor ganancia, mayor Vigilancia Estatal. Cuando suene la sirena, llama a tu Abogado, soborna o protege tu bóveda.",
+        f4_title: "Mercado Negro y Automatización",
+        f4_desc: "Desbloquea drones stealth, vigías y mixers DEX para automatizar entregas y ganar hasta 8 horas offline.",
+        f5_title: "Exilio Dorado y Prestigio",
+        f5_desc: "Despega hacia una jurisdicción privada, multiplica tu Soberanía para siempre y descubre el secreto al completar 10 Exilios.",
+        f6_title: "Google Play Games",
+        f6_desc: "20 logros desbloqueables, 4 marcadores globales en vivo y guardado en la nube (Cloud Save).",
+        shot_tag: "GALERÍA",
+        shot_title: "Capturas de Pantalla",
+        shot_desc: "Haz clic en cualquier captura para ampliarla.",
+        cta2_tag: "GRATIS PARA ANDROID",
+        cta2_title: "¿Listo para escalar tu Bóveda Offshore?",
+        cta2_desc: "Sin pay-to-win, sin registro obligatorio y jugable offline. Descárgalo gratis en Google Play.",
+        disclaimer: "<strong>Aviso de Ficción y Entretenimiento:</strong> Ancap Tycoon es un juego de simulación económica y sátira 100% ficticio. Todas las monedas, rutas, subastas y eventos existen solo en el universo virtual del juego, no tienen valor monetario real ni promueven actividades ilícitas.",
+        foot_privacy: "Política de Privacidad",
+        foot_terms: "Términos de Servicio",
+        foot_contact: "Contacto",
+        city: "Buenos Aires, AR",
+        gps_on_banner: "Operando vía Buenos Aires, AR (GPS Local)",
+        dispatch: "ENVIAR CARGA",
+        in_transit: "En tránsito...",
+        risk: "Riesgo",
+        upgrade: "Mejorar",
+        lvl: "Niv.",
+        blitz_title: "🚨 ¡REDADA FISCAL!",
+        blitz_desc: "¡Inspectores incautaron tu carga! Actúa antes de que acabe el tiempo.",
+        lawyer_btn: "Abogado (Gratis)",
+        bribe_btn: "Soborno",
+        buy: "COMPRAR",
+        maxed: "NIVEL MÁXIMO ✓",
+        exile_title: "EXILIO DORADO",
+        exile_desc: "¡Alcanza $15,000 en esta demo para despegar a una jurisdicción privada y ganar +0.50x de Soberanía permanente!",
+        exile_btn: "INICIAR EXILIO DORADO (+0.50x)",
+        exile_locked: "Alcanza $15,000 para desbloquear",
+        toast_delivered: "¡Carga entregada!",
+        toast_lawyer: "¡Habeas Corpus concedido! ¡Carga salvada + bono!",
+        toast_bribe: "¡Soborno aceptado! Vigilancia reducida.",
+        toast_exile: "¡Exilio Dorado completado! ¡Soberanía aumentada!",
+        toast_gps_on: "GPS Regional activo: Buenos Aires, AR",
+        toast_gps_off: "GPS Regional desactivado",
+        routes: [
+          { base: "Convoy Fronterizo Sur", reg: "Convoy · Buenos Aires", cargo: "Puros y Whisky Sin Impuestos" },
+          { base: "Rigs de Minería ASIC", reg: "Rigs ASIC · Baires", cargo: "GPUs Exentas" },
+          { base: "Red Mesh Clandestina", reg: "Red Mesh · AR", cargo: "Teléfonos Cifrados" },
+        ],
+        upgrades: [
+          { title: "Mochila Doble Fondo", desc: "+35% ganancia por entrega" },
+          { title: "Drones Stealth Turbo", desc: "+25% velocidad en rutas" },
+          { title: "Vigías de Ruta", desc: "-6% riesgo de Redada" },
+        ],
+      },
+    };
+
+    // =========================================================================
+    // STATE & LANGUAGE MANAGEMENT
+    // =========================================================================
+    let currentLang = (() => {
+      const nav = (navigator.language || "pt").toLowerCase();
+      if (nav.startsWith("es")) return "es";
+      if (nav.startsWith("en")) return "en";
+      return "pt";
+    })();
+
+    const state = {
+      tab: "routes",
+      balance: 1250,
+      lifetime: 1250,
+      sovereignty: 1.0,
+      heat: 12,
+      gps: false,
+      audit: null, // { timer: 12, value: 900, bribe: 350 }
+      routes: [
+        { level: 1, baseProfit: 450, baseDur: 3.0, baseRisk: 8, upCost: 600, running: false, progress: 0 },
+        { level: 1, baseProfit: 1400, baseDur: 5.5, baseRisk: 14, upCost: 1800, running: false, progress: 0 },
+        { level: 1, baseProfit: 3800, baseDur: 8.5, baseRisk: 22, upCost: 4800, running: false, progress: 0 },
+      ],
+      upgrades: [
+        { lvl: 0, max: 3, baseCost: 1200 }, // profit +35%
+        { lvl: 0, max: 3, baseCost: 1600 }, // speed +25%
+        { lvl: 0, max: 3, baseCost: 1400 }, // risk -6%
+      ],
+    };
+
+    const fmtUsd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("phoneToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function routeProfit(r) {
+      const profitMult = 1 + state.upgrades[0].lvl * 0.35;
+      return r.baseProfit * Math.pow(1.45, r.level - 1) * profitMult * state.sovereignty;
+    }
+
+    function routeDuration(r) {
+      const speedMult = 1 + state.upgrades[1].lvl * 0.25;
+      return Math.max(1.2, r.baseDur / speedMult);
+    }
+
+    function routeRisk(r) {
+      return Math.max(0, r.baseRisk - state.upgrades[2].lvl * 6);
+    }
+
+    function upgradeCost(u) {
+      return Math.round(u.baseCost * Math.pow(2.1, u.lvl));
+    }
+
+    // =========================================================================
+    // RENDER INTERACTIVE PHONE DEMO
+    // =========================================================================
+    function renderHud() {
+      const t = I18N[currentLang];
+      const balEl = document.getElementById("balanceEl");
+      balEl.textContent = fmtUsd(state.balance);
+
+      let estPerSec = 0;
+      state.routes.forEach((r) => {
+        if (r.running) estPerSec += routeProfit(r) / routeDuration(r);
+      });
+      document.getElementById("incomeEl").textContent = `+${fmtUsd(estPerSec)}/s`;
+      document.getElementById("sovBadge").textContent = `${state.sovereignty.toFixed(2)}x`;
+
+      const gpsBtn = document.getElementById("gpsToggleBtn");
+      gpsBtn.textContent = state.gps ? `GPS: ${t.city.split(",")[0]}` : "GPS OFF";
+      gpsBtn.classList.toggle("gps-on", state.gps);
+
+      const h = Math.round(state.heat);
+      const heatCol = h >= 60 ? "var(--red)" : h >= 30 ? "var(--gold)" : "var(--green)";
+      const heatPctEl = document.getElementById("heatPctEl");
+      heatPctEl.textContent = `${h}%`;
+      heatPctEl.style.color = heatCol;
+      const heatBarEl = document.getElementById("heatBarEl");
+      heatBarEl.style.width = `${h}%`;
+      heatBarEl.style.background = heatCol;
+    }
+
+    function renderPhoneBody() {
+      const t = I18N[currentLang];
+      const body = document.getElementById("phoneBody");
+      body.innerHTML = "";
+
+      if (state.tab === "routes") {
+        if (state.gps) {
+          const b = document.createElement("div");
+          b.className = "gps-banner";
+          b.innerHTML = `<span>📍 ${t.gps_on_banner}</span><span>100% LOCAL</span>`;
+          body.appendChild(b);
+        }
+
+        if (state.audit) {
+          const a = state.audit;
+          const card = document.createElement("div");
+          card.className = "audit-card";
+          card.innerHTML = `
+            <div class="audit-head">
+              <span>${t.blitz_title}</span>
+              <span class="audit-timer" id="auditTimerEl">${Math.ceil(a.timer)}s</span>
+            </div>
+            <p class="audit-desc">${t.blitz_desc} (${fmtUsd(a.value)})</p>
+            <div class="audit-btns">
+              <button class="mini-btn gold" id="lawyerBtn">${t.lawyer_btn}</button>
+              <button class="mini-btn red-outline" id="bribeBtn" ${state.balance < a.bribe ? "disabled" : ""}>${t.bribe_btn} (${fmtUsd(a.bribe)})</button>
+            </div>
+          `;
+          body.appendChild(card);
+
+          card.querySelector("#lawyerBtn").addEventListener("click", () => {
+            const gain = state.audit.value * 1.25;
+            state.balance += gain;
+            state.lifetime += gain;
+            state.heat = Math.max(10, state.heat - 25);
+            state.audit = null;
+            flashBalance();
+            showToast(`${t.toast_lawyer} +${fmtUsd(gain)}`);
+            renderAllDemo();
+          });
+
+          card.querySelector("#bribeBtn").addEventListener("click", () => {
+            if (state.balance < state.audit.bribe) return;
+            state.balance -= state.audit.bribe;
+            state.balance += state.audit.value;
+            state.lifetime += state.audit.value;
+            state.heat = Math.max(8, state.heat - 35);
+            state.audit = null;
+            flashBalance();
+            showToast(t.toast_bribe);
+            renderAllDemo();
+          });
+        }
+
+        state.routes.forEach((r, idx) => {
+          const tr = t.routes[idx];
+          const prof = routeProfit(r);
+          const dur = routeDuration(r);
+          const risk = routeRisk(r);
+          const riskCol = risk >= 18 ? "var(--red)" : risk > 0 ? "var(--gold)" : "var(--green)";
+
+          const card = document.createElement("div");
+          card.className = `game-card${r.running ? " running" : ""}`;
+          card.innerHTML = `
+            <div class="card-top">
+              <div>
+                <div class="card-title">${state.gps ? tr.reg : tr.base}</div>
+                <div class="card-sub">${tr.cargo}</div>
+              </div>
+              <span class="lvl-tag">${t.lvl} ${r.level}</span>
+            </div>
+            <div class="card-mid">
+              <div>
+                <div class="profit-val">+${fmtUsd(prof)}</div>
+                <div class="meta-mini">
+                  <span style="color:${riskCol}">⚠ ${t.risk} ${risk}%</span>
+                  <span>⏱ ${dur.toFixed(1)}s</span>
+                </div>
+              </div>
+              <button class="mini-btn up" data-up="${idx}" ${state.balance < r.upCost ? "disabled" : ""}>↑ ${fmtUsd(r.upCost)}</button>
+            </div>
+            ${
+              r.running
+                ? `<div style="display:flex;justify-content:space-between;font-size:0.72rem;margin-bottom:4px;color:var(--green);font-weight:700;">
+                     <span>${t.in_transit}</span>
+                     <span data-rem="${idx}">${Math.max(0, (dur * (1 - r.progress))).toFixed(1)}s</span>
+                   </div>
+                   <div class="bar-track"><div class="bar-fill" data-bar="${idx}" style="width:${Math.round(r.progress * 100)}%;background:var(--green);"></div></div>`
+                : `<button class="mini-btn gold" data-dispatch="${idx}">${t.dispatch}</button>`
+            }
+          `;
+          body.appendChild(card);
+        });
+
+        body.querySelectorAll("[data-dispatch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.dispatch);
+            const r = state.routes[idx];
+            if (!r.running) {
+              r.running = true;
+              r.progress = 0;
+              renderAllDemo();
+            }
+          });
+        });
+
+        body.querySelectorAll("[data-up]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.up);
+            const r = state.routes[idx];
+            if (state.balance >= r.upCost) {
+              state.balance -= r.upCost;
+              r.level += 1;
+              r.upCost = Math.round(r.upCost * 1.75);
+              renderAllDemo();
+            }
+          });
+        });
+      } else if (state.tab === "market") {
+        state.upgrades.forEach((u, idx) => {
+          const tu = t.upgrades[idx];
+          const cost = upgradeCost(u);
+          const isMax = u.lvl >= u.max;
+          const card = document.createElement("div");
+          card.className = "game-card";
+          card.innerHTML = `
+            <div class="card-top">
+              <div>
+                <div class="card-title">${tu.title}</div>
+                <div class="card-sub">${tu.desc}</div>
+              </div>
+              <span class="lvl-tag">${t.lvl} ${u.lvl}/${u.max}</span>
+            </div>
+            <div class="bar-track" style="margin:8px 0 10px;">
+              <div class="bar-fill" style="width:${(u.lvl / u.max) * 100}%;background:${isMax ? "var(--green)" : "var(--gold)"};"></div>
+            </div>
+            ${
+              isMax
+                ? `<button class="mini-btn green" disabled>${t.maxed}</button>`
+                : `<button class="mini-btn gold" data-buy="${idx}" ${state.balance < cost ? "disabled" : ""}>${t.buy} (${fmtUsd(cost)})</button>`
+            }
+          `;
+          body.appendChild(card);
+        });
+
+        body.querySelectorAll("[data-buy]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.buy);
+            const u = state.upgrades[idx];
+            const cost = upgradeCost(u);
+            if (u.lvl < u.max && state.balance >= cost) {
+              state.balance -= cost;
+              u.lvl += 1;
+              renderAllDemo();
+            }
+          });
+        });
+      } else if (state.tab === "exile") {
+        const goal = 15000;
+        const pct = Math.min(100, (state.lifetime / goal) * 100);
+        const ready = state.lifetime >= goal;
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.style.borderColor = "rgba(255, 193, 7, 0.55)";
+        card.innerHTML = `
+          <div class="card-title" style="color:var(--gold);font-size:1rem;margin-bottom:6px;">✈️ ${t.exile_title}</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px;">${t.exile_desc}</p>
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:5px;">
+            <span>${fmtUsd(state.lifetime)}</span>
+            <span style="color:var(--green);font-weight:800;">${fmtUsd(goal)}</span>
+          </div>
+          <div class="bar-track" style="margin-bottom:14px;">
+            <div class="bar-fill" style="width:${pct}%;background:var(--green);"></div>
+          </div>
+          <button id="exileBtn" class="mini-btn ${ready ? "green" : "gold"}" ${ready ? "" : "disabled"}>
+            ${ready ? t.exile_btn : t.exile_locked}
+          </button>
+        `;
+        body.appendChild(card);
+
+        card.querySelector("#exileBtn").addEventListener("click", () => {
+          if (state.lifetime < goal) return;
+          state.sovereignty = +(state.sovereignty + 0.5).toFixed(2);
+          state.balance = 1250;
+          state.lifetime = 1250;
+          state.heat = 5;
+          state.audit = null;
+          state.routes.forEach((r, i) => {
+            r.level = 1;
+            r.running = false;
+            r.progress = 0;
+            r.upCost = [600, 1800, 4800][i];
+          });
+          showToast(t.toast_exile);
+          state.tab = "routes";
+          updateNavActive();
+          renderAllDemo();
+        });
+      }
+    }
+
+    function flashBalance() {
+      const el = document.getElementById("balanceEl");
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 500);
+    }
+
+    function renderAllDemo() {
+      renderHud();
+      renderPhoneBody();
+    }
+
+    function updateLiveControls() {
+      renderHud();
+      if (state.tab === "routes") {
+        if (state.audit) {
+          const timerEl = document.getElementById("auditTimerEl");
+          if (timerEl) timerEl.textContent = `${Math.ceil(state.audit.timer)}s`;
+          const bribeBtn = document.getElementById("bribeBtn");
+          if (bribeBtn) bribeBtn.disabled = state.balance < state.audit.bribe;
+        }
+        state.routes.forEach((r, idx) => {
+          const upBtn = document.querySelector(`[data-up="${idx}"]`);
+          if (upBtn) upBtn.disabled = state.balance < r.upCost;
+          if (r.running) {
+            const dur = routeDuration(r);
+            const bar = document.querySelector(`[data-bar="${idx}"]`);
+            const rem = document.querySelector(`[data-rem="${idx}"]`);
+            if (bar) bar.style.width = `${Math.round(r.progress * 100)}%`;
+            if (rem) rem.textContent = `${Math.max(0, dur * (1 - r.progress)).toFixed(1)}s`;
+          }
+        });
+      } else if (state.tab === "market") {
+        state.upgrades.forEach((u, idx) => {
+          const buyBtn = document.querySelector(`[data-buy="${idx}"]`);
+          if (buyBtn && u.lvl < u.max) buyBtn.disabled = state.balance < upgradeCost(u);
+        });
+      }
+    }
+
+    function updateNavActive() {
+      document.querySelectorAll(".pnav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === state.tab);
+      });
+    }
+
+    // Smooth animation loop — updates progress bars in-place without destroying clickable DOM nodes
+    let lastTick = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.25, (now - lastTick) / 1000);
+      lastTick = now;
+      let structuralChange = false;
+      let liveUpdate = false;
+
+      if (state.heat > 10 && !state.audit) {
+        state.heat = Math.max(10, state.heat - dt * 1.4);
+        liveUpdate = true;
+      }
+
+      if (state.audit) {
+        state.audit.timer -= dt;
+        liveUpdate = true;
+        if (state.audit.timer <= 0) {
+          state.audit = null;
+          state.heat = Math.max(12, state.heat - 20);
+          structuralChange = true;
+        }
+      }
+
+      state.routes.forEach((r) => {
+        if (!r.running) return;
+        const dur = routeDuration(r);
+        r.progress += dt / dur;
+        liveUpdate = true;
+        if (r.progress >= 1) {
+          r.running = false;
+          r.progress = 0;
+          structuralChange = true;
+          const profit = routeProfit(r);
+          const risk = routeRisk(r);
+          state.heat = Math.min(95, state.heat + Math.max(6, risk * 0.9));
+
+          if (!state.audit && state.heat >= 48 && Math.random() < 0.55) {
+            state.audit = {
+              timer: 14,
+              value: profit,
+              bribe: Math.round(profit * 0.3),
+            };
+          } else {
+            state.balance += profit;
+            state.lifetime += profit;
+            flashBalance();
+            showToast(`${I18N[currentLang].toast_delivered} +${fmtUsd(profit)}`);
+          }
+        }
+      });
+
+      if (structuralChange) {
+        renderAllDemo();
+      } else if (liveUpdate) {
+        updateLiveControls();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // APPLY LANGUAGE ACROSS PAGE, GALLERY & TRAILER
+    // =========================================================================
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en-US";
+      const t = I18N[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (t[key]) el.innerHTML = t[key];
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      // Feature Graphic
+      document.getElementById("featureGraphicImg").src = CONFIG.featureGraphics[lang];
+
+      // Trailer (YouTube embed if ID configured, otherwise local MP4 with poster fallback)
+      const container = document.getElementById("trailerContainer");
+      const ytId = CONFIG.youtubeIds[lang];
+      if (ytId) {
+        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}" title="Ancap Tycoon Official Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        container.innerHTML = `
+          <video id="trailerVideo" controls playsinline preload="metadata" poster="${CONFIG.posters[lang]}">
+            <source src="${CONFIG.localVideos[lang]}" type="video/mp4" />
+          </video>
+        `;
+      }
+
+      // Screenshots Gallery
+      const gallery = document.getElementById("galleryGrid");
+      gallery.innerHTML = "";
+      CONFIG.screenshots[lang].forEach((src, i) => {
+        const btn = document.createElement("button");
+        btn.className = "shot-card";
+        btn.type = "button";
+        btn.innerHTML = `<img src="${src}" alt="Ancap Tycoon screenshot ${i + 1}" loading="lazy" />`;
+        btn.addEventListener("click", () => openLightbox(src));
+        gallery.appendChild(btn);
+      });
+
+      renderAllDemo();
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add("open");
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    // Events
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+    document.querySelectorAll(".pnav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        updateNavActive();
+        renderAllDemo();
+      });
+    });
+    document.getElementById("gpsToggleBtn").addEventListener("click", () => {
+      state.gps = !state.gps;
+      showToast(state.gps ? I18N[currentLang].toast_gps_on : I18N[currentLang].toast_gps_off);
+      renderAllDemo();
+    });
+
+    // Init
+    applyLanguage(currentLang);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
